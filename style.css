@@ -1,0 +1,369 @@
+:root {
+    --bg: #09090b;
+    --surface: #151519;
+    --surface-2: #1d1d23;
+    --text: #f7f7f8;
+    --muted: #aaaab3;
+    --accent: #e11d48;
+    --accent-hover: #fb2d58;
+    --border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    color-scheme: dark;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: grid;
+    grid-template-columns: auto minmax(220px, 560px) auto;
+    align-items: center;
+    gap: 24px;
+    min-height: 72px;
+    padding: 10px 4%;
+    background-color: rgba(9, 9, 11, 0.94);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+}
+
+.logo-box {
+    width: 48px;
+    height: 48px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.search-form {
+    display: flex;
+    width: 100%;
+}
+
+.input-search {
+    min-width: 0;
+    flex: 1;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-right: 0;
+    border-radius: 10px 0 0 10px;
+    background-color: #fff;
+    color: #111;
+    outline: none;
+}
+
+.input-search:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18);
+}
+
+.search-button {
+    border: 0;
+    border-radius: 0 10px 10px 0;
+    padding: 0 16px;
+    background-color: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    border: 1px solid var(--accent);
+    transition: 0.3s ease;
+}
+
+.search-button:hover {
+    background-color: transparent;
+    border-color: var(--accent);
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.menu-link {
+    color: #dcdce1;
+    font-weight: 700;
+}
+
+.menu-link:hover,
+.menu-link.active {
+    color: var(--accent-hover);
+}
+
+.page {
+    width: min(1200px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+.page-heading {
+    padding: 40px 0 18px;
+}
+
+.page-heading h1 {
+    margin-bottom: 8px;
+    font-size: clamp(28px, 5vw, 46px);
+}
+
+.page-heading p {
+    color: var(--muted);
+}
+
+#homePage,
+.catalog-page {
+    width: 100%;
+}
+
+#genresCont {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 0;
+}
+
+.genre-button {
+    padding: 8px 16px;
+    background-color: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.genre-button:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+#filmsList,
+.shows-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 22px;
+    width: 100%;
+    padding: 24px 0 48px;
+}
+
+.show-link {
+    min-width: 0;
+    height: 100%;
+}
+
+.card {
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background-color: var(--surface);
+    transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.show-link:hover .card {
+    transform: translateY(-5px);
+    border-color: rgba(225, 29, 72, 0.7);
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    display: block;
+    object-fit: cover;
+    background-color: var(--surface-2);
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+}
+
+.card h3 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 18px;
+}
+
+.card-description {
+    min-height: 58px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.rating {
+    color: #ffd166;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.status {
+    grid-column: 1 / -1;
+    padding: 50px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.show-details {
+    width: min(1000px, calc(100% - 32px));
+    margin: 42px auto;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: var(--muted);
+}
+
+.back-link:hover {
+    color: #fff;
+}
+
+.show-detail-card {
+    display: grid;
+    grid-template-columns: minmax(220px, 340px) 1fr;
+    gap: 34px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background-color: var(--surface);
+}
+
+.show-detail-card img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.show-detail-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.show-detail-content h1 {
+    font-size: clamp(30px, 6vw, 54px);
+}
+
+.show-summary {
+    color: #d0d0d5;
+    line-height: 1.7;
+}
+
+.show-meta {
+    color: var(--muted);
+}
+
+.show-meta strong {
+    color: #fff;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    padding: 0 0 48px;
+    color: var(--muted);
+}
+
+.pagination button {
+    padding: 9px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.pagination button:not(:disabled):hover {
+    border-color: var(--accent);
+    background-color: var(--accent);
+}
+
+.pagination button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+@media (max-width: 900px) {
+    .site-header {
+        grid-template-columns: auto 1fr;
+    }
+
+    .site-header nav {
+        grid-column: 1 / -1;
+    }
+
+    .menu {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 620px) {
+    .site-header {
+        position: static;
+        grid-template-columns: 48px 1fr;
+        gap: 12px;
+        padding: 12px 16px;
+    }
+
+    .menu {
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 14px;
+    }
+
+    .show-detail-card {
+        grid-template-columns: 1fr;
+    }
+
+    #filmsList,
+    .shows-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding-inline: 16px;
+    }
+
+    .card h3 {
+        font-size: 15px;
+    }
+
+    .card-description {
+        display: none;
+    }
+}
+
+@media (max-width: 380px) {
+    #filmsList,
+    .shows-grid {
+        grid-template-columns: 1fr;
+    }
+}

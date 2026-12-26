@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css">
+    <title>CineHub — Главная</title>
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo-box" href="index.html" aria-label="CineHub — на главную">
+            <img src="../images/logo.png" alt="CineHub" class="logo">
+        </a>
+
+        <form id="searchForm" class="search-form" action="index.html" method="get">
+            <input type="search" class="input-search" name="q" placeholder="Поиск сериалов..." autocomplete="off">
+            <button type="submit" id="search" class="search-button">Найти</button>
+        </form>
+
+        <nav aria-label="Основная навигация">
+            <ul class="menu">
+                <li><a href="index.html" class="menu-link active">Главная</a></li>
+                <li><a href="popular.html" class="menu-link">Популярное</a></li>
+                <li><a href="about.html" class="menu-link">О нас</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="page">
+        <section id="homePage">
+            <div id="genresCont">
+                
+            </div>
+
+            <div class="page-heading">
+                <h1 id="pageTitle">Подборка для вас</h1>
+                <p id="pageSubtitle">Случайные программы из каталога TVMaze</p>
+            </div>
+            <div id="filmsList" aria-live="polite"></div>
+            <div id="pagination" class="pagination" aria-label="Страницы каталога"></div>
+        </section>
+    </main>
+
+    <script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../css/popular.css">
+    <title>CineHub — Популярное</title>
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo-box" href="index.html" aria-label="CineHub — на главную">
+            <img src="../images/logo.png" alt="CineHub" class="logo">
+        </a>
+        <form class="search-form" action="index.html" method="get">
+            <input type="search" class="input-search" name="q" placeholder="Поиск сериалов..." autocomplete="off">
+            <button type="submit" class="search-button">Найти</button>
+        </form>
+        <nav aria-label="Основная навигация">
+            <ul class="menu">
+                <li><a href="index.html" class="menu-link">Главная</a></li>
+                <li><a href="popular.html" class="menu-link active">Популярное</a></li>
+                <li><a href="about.html" class="menu-link">О нас</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="page catalog-page">
+        <div class="page-heading">
+            <h1>Популярное сейчас</h1>
+            <p>Сериалы с лучшими рейтингами из доступных страниц каталога TVMaze</p>
+        </div>
+        <div id="popularList" class="shows-grid" aria-live="polite"></div>
+        <div id="popularPagination" class="pagination" aria-label="Страницы популярного"></div>
+    </main>
+
+    <script src="../js/popular.js"></script>
+</body>
+</html>

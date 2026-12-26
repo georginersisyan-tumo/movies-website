@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css">
+    <title>CineHub — Подробнее</title>
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo-box" href="index.html" aria-label="CineHub — на главную">
+            <img src="../images/logo.png" alt="CineHub" class="logo">
+        </a>
+        <form class="search-form" action="index.html" method="get">
+            <input type="search" class="input-search" name="q" placeholder="Поиск сериалов..." autocomplete="off">
+            <button type="submit" class="search-button">Найти</button>
+        </form>
+        <nav aria-label="Основная навигация">
+            <ul class="menu">
+                <li><a href="index.html" class="menu-link">Главная</a></li>
+                <li><a href="popular.html" class="menu-link">Популярное</a></li>
+                <li><a href="about.html" class="menu-link">О нас</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="showDetails" class="show-details" aria-live="polite"></section>
+    </main>
+
+    <script src="../js/post.js"></script>
+</body>
+</html>
